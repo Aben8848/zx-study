@@ -41,15 +41,20 @@ git push origin main
 ## 3. 打 tag，发 Release
 
 ```bash
+# 先把 APK 复制成纯英文文件名，再上传（原因见下面第一条）
+cp 正贤学习-离线平板.apk zx-study-tablet-v0.2.1.apk
+
 git tag -a 0.2.1 -m "0.2.1"
 git push origin 0.2.1
-gh release create 0.2.1 "正贤学习-离线平板.apk#zx-study-tablet-v0.2.1.apk" \
+gh release create 0.2.1 zx-study-tablet-v0.2.1.apk \
   --title "0.2.1 · 一句话亮点" --notes-file 发布说明.md --latest
 ```
 
+以后给已有 Release 追加附件用 `gh release upload 0.2.1 zx-study-tablet-v0.2.1.apk`。
+
 注意两点：
 
-- **附件名只用英文字母、数字、点和横线**。GitHub 会把中文从附件名里抹掉（3.0 那次第一次上传就成了 `-.apk`）。
+- **文件名只用英文字母、数字、点和横线**。GitHub 会把文件名里的中文直接抹掉：`正贤学习-离线平板.apk` 上传后变成 `-.apk`（`path#label` 这种写法也救不回来，它只改显示名不改真实文件名）。传错了可以用 `gh api -X PATCH repos/<用户名>/<仓库>/releases/assets/<附件ID> -f name=xxx.apk` 改名。
 - APK 一律走 Release 附件（上限 2GB），不要 `git add` 进仓库——GitHub 单文件超过 100MB 会直接拒收。
 
 ## 4. 发布说明写什么
