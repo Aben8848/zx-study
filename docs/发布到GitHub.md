@@ -13,20 +13,30 @@ git commit -m "feat: 说明这次改了什么"
 
 ## 2. 推送到 GitHub
 
-本机到 github.com 的 443 有时连不上，仓库已配好两条路：
+本机到 github.com 的 443 端口时通时不通（这条线路的问题，不是仓库的问题）。推之前先确认凭据：
+
+```bash
+gh auth status          # 显示登录状态；未登录先执行下面一条
+gh auth login --web     # 按提示打开 github.com/login/device 输入 8 位代码授权
+```
+
+登录成功后推主分支：
 
 ```bash
 git push origin main
 ```
 
-如果提示 `Could not connect to github.com`，换 SSH 通道：
+如果卡在连接 github.com（`Could not connect` / `Empty reply from server`），说明这台机器连不上 443，换 SSH 通道：
 
 ```bash
+# 首次：把公钥加到账号（GitHub → Settings → SSH and GPG keys → New SSH key）
+cat ~/.ssh/id_ed25519.pub
+
 git remote set-url origin ssh://git@ssh.github.com:443/Aben8848/zx-study.git
 git push origin main
 ```
 
-> 凭据存在 macOS 钥匙串 / gh 登录状态里，正常不需要重新输密码。
+> `ssh.github.com:443` 走的是 443 端口的 SSH，比 github.com 直连稳，适合国内网络。
 
 ## 3. 打 tag，发 Release
 
