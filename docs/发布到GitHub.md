@@ -1,6 +1,6 @@
 # 以后怎么发新版本
 
-第一次发布（v3.0）已经做完，这里是下次改完代码后的固定流程，照着做就行。
+第一次发布（0.2.0）已经做完，这里是下次改完代码后的固定流程，照着做就行。
 
 ## 1. 改完代码，本地提交
 
@@ -41,15 +41,15 @@ git push origin main
 ## 3. 打 tag，发 Release
 
 ```bash
-git tag -a v3.1 -m "v3.1"
-git push origin v3.1
-gh release create v3.1 "正贤学习-离线平板.apk#zx-study-tablet-v3.1.apk" \
-  --title "v3.1 · 一句话亮点" --notes-file 发布说明.md --latest
+git tag -a 0.2.1 -m "0.2.1"
+git push origin 0.2.1
+gh release create 0.2.1 "正贤学习-离线平板.apk#zx-study-tablet-v0.2.1.apk" \
+  --title "0.2.1 · 一句话亮点" --notes-file 发布说明.md --latest
 ```
 
 注意两点：
 
-- **附件名只用英文字母、数字、点和横线**。GitHub 会把中文从附件名里抹掉（v3.0 第一次上传就成了 `-.apk`）。
+- **附件名只用英文字母、数字、点和横线**。GitHub 会把中文从附件名里抹掉（3.0 那次第一次上传就成了 `-.apk`）。
 - APK 一律走 Release 附件（上限 2GB），不要 `git add` 进仓库——GitHub 单文件超过 100MB 会直接拒收。
 
 ## 4. 发布说明写什么
