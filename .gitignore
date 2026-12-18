@@ -1,0 +1,38 @@
+# 依赖与构建产物
+node_modules/
+build/
+dist/
+out/
+out-web/
+dist-web/
+dist-offline/
+.tmp/
+*.log
+
+# 安卓工程构建产物（assets 是每次构建后同步进去的离线包，约 160MB，不入库）
+android-app/.gradle/
+android-app/build/
+android-app/app/build/
+android-app/local.properties
+android-app/app/src/main/assets/*
+!android-app/app/src/main/assets/.gitkeep.md
+
+# 安装包走 Releases，不进 git（单个文件超过 GitHub 100MB 限制）
+*.apk
+*.aab
+*.ap_
+*.ipa
+
+# 签名文件不入库（自行生成，见 docs/构建安卓离线版.md）
+android-app/zx-study.jks
+*.jks
+*.keystore
+
+# 本机学习数据（含账号、答题记录，属于隐私）
+data/
+resources/*.db-shm
+resources/*.db-wal
+
+# 系统垃圾
+.DS_Store
+Thumbs.db

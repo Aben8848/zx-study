@@ -1,0 +1,20 @@
+export const settings = {
+  voiceTitle: '发音与跟读',
+  engine: '发音引擎',
+  englishGrade: '跟读默认年级',
+  voiceHint: '内置音频随 App 打包，最稳；系统语音用平板自带英文朗读；Edge 语音音质更好，但需要联网。',
+  practiceTitle: '练习默认设置',
+  savePractice: '保存为默认',
+  startPractice: '去练习',
+  saved: '已保存默认设置',
+  bankTitle: '题库',
+  bankTotal: '题目总数',
+  bankHint: '题库、发音和识别模型都随 App 存在平板里，不联网也能用。',
+  aboutTitle: '关于与维护',
+  version: '版本',
+  mode: '运行方式',
+  user: '当前账号',
+  reload: '重新加载',
+  probe: '语音自检',
+  aboutHint: '页面卡住或白屏时点“重新加载”；启动时的菜单已去掉，需要这些工具就来这里。'
+}

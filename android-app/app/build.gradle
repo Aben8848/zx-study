@@ -1,0 +1,52 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.zxstudy.tablet'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.zxstudy.tablet'
+        minSdk 24
+        targetSdk 34
+        versionCode 12
+        versionName '3.0'
+    }
+
+    signingConfigs {
+        home {
+            storeFile file('../zx-study.jks')
+            storePassword 'zxstudy2026'
+            keyAlias 'zxstudy'
+            keyPassword 'zxstudy2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.home
+        }
+        debug {
+            signingConfig signingConfigs.home
+        }
+    }
+
+    // 大文件不压缩：构建快、加载快，WebView 读 wasm/onnx 也更稳
+    androidResources {
+        noCompress 'wasm', 'onnx', 'db', 'mp3', 'wav'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    // WebViewAssetLoader：把 APK 里的 assets 当作 https 站点提供，麦克风需要安全源
+    implementation 'androidx.webkit:webkit:1.11.0'
+    // FileProvider：低版本安卓分享导出文件时要用
+    implementation 'androidx.core:core:1.12.0'
+}

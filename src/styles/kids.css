@@ -1,0 +1,218 @@
+/* 童趣皮肤：糖果色 + 大圆角 + 柔和描边，同时提供三档护眼底色。
+   这一层放在 tokens.css / base.css 之后加载，只做“加法”，不改组件结构。 */
+
+:root {
+  --radius: 18px;
+  --radius-sm: 12px;
+  --font-display: 'YouYuan', 'Yuanti SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    sans-serif;
+  --font-body: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-num: 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+  --kid-orange: #ff7a3d;
+  --kid-yellow: #ffc93c;
+  --kid-sky: #45b8ec;
+  --kid-mint: #3ec98a;
+  --kid-pink: #ff8fb1;
+  --kid-violet: #9b8cf6;
+}
+
+/* ---------- 护眼配色（三档底色） ---------- */
+[data-theme='light'][data-paper='cream'] {
+  --bg: #fff8ec;
+  --bg-sunken: #fdf0da;
+  --bg-raised: #fffdf8;
+}
+
+[data-theme='light'][data-paper='mint'] {
+  --bg: #eefaef;
+  --bg-sunken: #e0f4e4;
+  --bg-raised: #fbfefb;
+}
+
+[data-theme='light'][data-paper='white'] {
+  --bg: #f6f8fb;
+  --bg-sunken: #eaeff6;
+  --bg-raised: #ffffff;
+}
+
+[data-theme='light'],
+[data-theme='light'][data-paper] {
+  --ink: #40342c;
+  --ink-soft: #6f6055;
+  --ink-faint: #a08e80;
+  --line: #f3e7d6;
+  --line-strong: #e9d9c3;
+  --success: #2fae74;
+  --success-soft: rgba(62, 201, 138, 0.16);
+  --danger: #f2555a;
+  --danger-soft: rgba(242, 85, 90, 0.12);
+  --warn: #e8960c;
+  --warn-soft: rgba(255, 201, 60, 0.22);
+}
+
+/* ---------- 底色与卡通背景 ---------- */
+.shell {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 16% 8%, rgba(255, 201, 60, 0.22), transparent 42%),
+    radial-gradient(circle at 84% 90%, rgba(69, 184, 236, 0.16), transparent 46%),
+    radial-gradient(rgba(255, 170, 120, 0.16) 1.2px, transparent 1.2px);
+  background-size: auto, auto, 24px 24px;
+}
+
+[data-theme='dark'] .shell {
+  background-image: none;
+}
+
+/* ---------- 卡片：奶油白 + 暖描边 + 柔软投影 ---------- */
+.paper-card,
+.stat-tile {
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  box-shadow: 0 2px 0 rgba(233, 217, 195, 0.55), 0 14px 26px -22px rgba(120, 84, 40, 0.5);
+}
+
+.paper-card {
+  padding: 15px 17px;
+}
+
+/* ---------- 标题：圆润一点，配一颗小星星 ---------- */
+.section-title {
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+}
+
+.section-title::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--kid-orange);
+  box-shadow: 0 0 0 4px rgba(255, 122, 61, 0.16);
+}
+
+.page-title {
+  font-size: 21px;
+  font-weight: 600;
+  color: #4a3a2e;
+}
+
+.page-bar-title {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+/* ---------- 按钮：圆角胶囊 + 按下回弹 ---------- */
+.p-button {
+  border-radius: 999px;
+  font-weight: 500;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+}
+
+.p-button:not(.p-button-text):not(.p-button-outlined) {
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.12);
+}
+
+.p-button:not(:disabled):active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.p-button.p-button-outlined {
+  border-width: 1.5px;
+}
+
+/* ---------- 统计卡片：四色糖果条 ---------- */
+.stat-tile {
+  position: relative;
+  overflow: hidden;
+  padding: 8px 12px 8px 14px;
+}
+
+.stat-tile::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  border-radius: 0 6px 6px 0;
+  background: var(--kid-orange);
+}
+
+.stat-tile:nth-child(2)::before {
+  background: var(--kid-sky);
+}
+.stat-tile:nth-child(3)::before {
+  background: var(--kid-mint);
+}
+.stat-tile:nth-child(4)::before {
+  background: var(--kid-pink);
+}
+
+.stat-tile .value {
+  font-weight: 600;
+  color: #4a3a2e;
+}
+
+.stat-tile .label {
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 侧栏：暖白面板 ---------- */
+.rail {
+  background: linear-gradient(180deg, #fffdf7, #fff5e6);
+  border-right: 1px solid var(--line);
+}
+
+[data-theme='dark'] .rail {
+  background: var(--bg-sunken);
+}
+
+.nav-item {
+  border-radius: 14px;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+[data-theme='dark'] .nav-item {
+  color: var(--ink-soft);
+}
+
+.nav-item.active {
+  background: rgba(255, 122, 61, 0.14);
+  color: #d2571d;
+  font-weight: 600;
+}
+
+.nav-item:hover {
+  background: rgba(255, 201, 60, 0.18);
+}
+
+.group-label {
+  letter-spacing: 0.12em;
+  color: #b8a291;
+}
+
+/* ---------- 空状态：软软的小提示 ---------- */
+.empty-state i {
+  color: #f0d3b8;
+}
+
+/* ---------- 输入框/选择器：圆角化 ---------- */
+.p-inputtext,
+.p-select,
+.p-selectbutton,
+.p-inputnumber-input {
+  border-radius: 12px;
+}
+
+.p-selectbutton .p-togglebutton {
+  border-radius: 12px;
+}
+
+/* ---------- 圆角标签 ---------- */
+.p-tag {
+  border-radius: 999px;
+}
