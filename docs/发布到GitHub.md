@@ -1,0 +1,67 @@
+# 以后怎么发新版本
+
+第一次发布（v3.0）已经做完，这里是下次改完代码后的固定流程，照着做就行。
+
+## 1. 改完代码，本地提交
+
+```bash
+cd "/Users/benz/Documents/同步盘/03_软件研发/教育/zx-study"
+git status                      # 看改了哪些文件
+git add -A
+git commit -m "feat: 说明这次改了什么"
+```
+
+## 2. 推送到 GitHub
+
+本机到 github.com 的 443 有时连不上，仓库已配好两条路：
+
+```bash
+git push origin main
+```
+
+如果提示 `Could not connect to github.com`，换 SSH 通道：
+
+```bash
+git remote set-url origin ssh://git@ssh.github.com:443/Aben8848/zx-study.git
+git push origin main
+```
+
+> 凭据存在 macOS 钥匙串 / gh 登录状态里，正常不需要重新输密码。
+
+## 3. 打 tag，发 Release
+
+```bash
+git tag -a v3.1 -m "v3.1"
+git push origin v3.1
+gh release create v3.1 "正贤学习-离线平板.apk#zx-study-tablet-v3.1.apk" \
+  --title "v3.1 · 一句话亮点" --notes-file 发布说明.md --latest
+```
+
+注意两点：
+
+- **附件名只用英文字母、数字、点和横线**。GitHub 会把中文从附件名里抹掉（v3.0 第一次上传就成了 `-.apk`）。
+- APK 一律走 Release 附件（上限 2GB），不要 `git add` 进仓库——GitHub 单文件超过 100MB 会直接拒收。
+
+## 4. 发布说明写什么
+
+参考 `CHANGELOG.md` 的写法：这一版加了什么、修了什么、装法有没有变、已知限制。`Release` 正文支持 Markdown，可以直接贴截图。
+
+## 5. 提交前的自检清单
+
+```bash
+# 有没有把不该传的东西加进来
+git ls-files | grep -iE "\.(apk|jks|keystore|pem|key)$|^data/|^node_modules/" 
+
+# 单个文件是否超过 50MB（超过会警告，超过 100MB 会被拒）
+git ls-files -z | xargs -0 ls -l | sort -k5 -n | tail -3
+```
+
+`data/`（真实学习记录）、`certs/`（含私钥的自签证书）、`*.jks`（签名文件）、`dist-*`（构建产物）都已经在 `.gitignore` 里，正常情况下不会误传。
+
+## 6. 常用查看命令
+
+```bash
+gh release list                 # 看过往版本
+gh repo view --web              # 直接打开仓库网页
+git log --oneline -10           # 看最近提交
+```
